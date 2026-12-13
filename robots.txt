@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://aaryansathe.github.io/dhenge-forensics/sitemap.xml
+Disallow: /
