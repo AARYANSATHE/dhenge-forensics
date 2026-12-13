@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,8 +16,22 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm test
+      - name: Package isolated preview
+        if: always()
+        run: |
+          mkdir -p preview
+          cp *.html robots.txt preview/
+          cp -r assets css js preview/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: development-preview
+          path: preview/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: browser-test-report
-          path: playwright-report/
+          path: |
+            playwright-report/
+            screenshots/
+            test-results/
